@@ -10,3 +10,5 @@ Open http://127.0.0.1:5000
 
 ## Test it
     python -m pytest
+
+![SpendWise home page](screenshott.png)
