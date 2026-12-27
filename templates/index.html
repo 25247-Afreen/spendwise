@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+{% set icons = {"Food": "🍔", "Travel": "🚌", "Rent": "🏠", "Shopping": "🛍️", "Bills": "🧾", "Other": "📦"} %}
+<section class="hero">
+  <div><p>Spent in {{ month }}</p><h1>₹{{ "%.2f"|format(total) }}</h1>
+    {% if summary %}<p>Most went on {{ summary[0].category }}</p>{% endif %}</div>
+  <form class="filters">
+    <input type="month" name="month" value="{{ month }}" aria-label="Month">
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button>Show</button>
+  </form>
+</section>
+
+{% if summary %}
+<h2>Where it went</h2>
+<div class="cards">
+  {% for row in summary %}
+  <div class="card {{ row.category }}">
+    <span class="icon">{{ icons[row.category] }}</span> {{ row.category }}
+    <strong>₹{{ "%.2f"|format(row.total) }}</strong>
+    <meter max="{{ total }}" value="{{ row.total }}"></meter>
+    <small>{{ (row.total / total * 100)|round|int }}% of this month</small>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>Expenses</h2>
+<ul>
+  {% for e in expenses %}
+  <li class="{{ e.category }}">
+    <span class="icon">{{ icons[e.category] }}</span>
+    <div class="info"><b>{{ e.note or e.category }}</b><small>{{ e.category }}, {{ e.spent_on }}</small></div>
+    <b>₹{{ "%.2f"|format(e.amount) }}</b>
+    <a href="{{ url_for('edit', expense_id=e.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete', expense_id=e.id) }}" onsubmit="return confirm('Delete this expense?')"><button class="delete">Delete</button></form>
+  </li>
+  {% else %}
+  <li class="empty">Nothing to show yet. <a href="{{ url_for('add') }}">Add an expense</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

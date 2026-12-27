@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { font-family: Outfit, system-ui, sans-serif; max-width: 52rem; margin: auto; padding: 1rem; background: #f4f3ff; color: #221d46; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+a { color: #5b45d6; }
+.logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: inherit; }
+.button, button { background: #5b45d6; color: white; border: 0; border-radius: 99px; padding: .6rem 1.1rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.button:hover, button:hover { filter: brightness(1.15); }
+input, select { font: inherit; padding: .6rem .8rem; border: 1px solid #cfc9f2; border-radius: 10px; background: white; color: #221d46; min-width: 0; }
+.hero { background: linear-gradient(135deg, #4b32c3, #8b5cf6); color: white; padding: 1.5rem; border-radius: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.hero h1 { font-size: 2.8rem; margin: 0; }
+.hero p { margin: 0; }
+.hero button { background: #ffd166; color: #221d46; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .8rem; }
+.card { background: white; padding: 1rem; border-radius: 14px; border-top: 5px solid var(--c); }
+.card strong { display: block; font-size: 1.4rem; margin-top: .4rem; }
+meter { width: 100%; }
+small { display: block; color: #67628a; }
+ul { list-style: none; padding: 0; }
+li { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; background: white; padding: .8rem 1rem; border-radius: 14px; margin-bottom: .5rem; }
+li .icon { background: color-mix(in srgb, var(--c) 18%, white); padding: .5rem; border-radius: 10px; }
+.info { flex: 1; min-width: 8rem; }
+.delete { background: #fdecee; color: #a51d33; }
+.entry { display: grid; gap: 1rem; max-width: 26rem; margin: auto; background: white; padding: 1.5rem; border-radius: 20px; }
+.entry label { display: grid; gap: .3rem; font-weight: 600; }
+h1, h2 { line-height: 1.2; }
+main > h1 { text-align: center; }
+.error { color: #a51d33; text-align: center; }
+.Food { --c: #f97316; } .Travel { --c: #0ea5e9; } .Rent { --c: #8b5cf6; }
+.Shopping { --c: #ec4899; } .Bills { --c: #eab308; } .Other { --c: #14b8a6; }
+:root[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] body { background: #14122b; color: #eeecff; }
+[data-theme="dark"] :is(.card, li, .entry, input, select) { background: #211e42; color: #eeecff; }
+[data-theme="dark"] small { color: #aaa5d0; }
+[data-theme="dark"] a:not(.button) { color: #b4a5ff; }
+[data-theme="dark"] a.logo { color: #eeecff; }
